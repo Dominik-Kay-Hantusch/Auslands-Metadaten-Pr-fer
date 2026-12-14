@@ -1,0 +1,3 @@
+# Einheitliche Zeilenenden, unabhängig von der lokalen Git-Einstellung
+* text=auto
+*.bat text eol=crlf

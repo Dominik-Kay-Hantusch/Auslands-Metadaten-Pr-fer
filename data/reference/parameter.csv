@@ -1,0 +1,7 @@
+parameter_id,name,wert,einheit,quelle,seite,hinweis
+kommission_ausland,Kommission der GEMA auf Auslandseinnahmen 2025 (Obergrenze),5,%,GEMA Transparenzbericht 2025,53,"bis zu 5 % gem. § 29 Abs. 7 VP; laut GEMA-Hilfeseite bis Ende 2025: Sparte A 5 %, Sparte A VR 2 %; seit 1.1.2026 je Land, siehe Zeilen kommission_ab2026_* (K2)"
+kommission_ab2026_at_ch_us_uk,"Kommission ab 1.1.2026: Österreich, Schweiz, USA, Großbritannien",0,%,GEMA-Hilfeseite: Welche Abzüge werden von den Erträgen vorgenommen? (abgerufen 1.12.2026),,keine Kommission
+kommission_ab2026_reduziert,"Kommission ab 1.1.2026: FR, IT, ES, NL, PL, DK, CZ, BE, SE, CA, JP, KR",2,%,GEMA-Hilfeseite: Welche Abzüge werden von den Erträgen vorgenommen? (abgerufen 1.12.2026),,vor Verwendung auf der Quelle prüfen (K2)
+kommission_ab2026_uebrige,Kommission ab 1.1.2026: alle übrigen Länder,6,%,GEMA-Hilfeseite: Welche Abzüge werden von den Erträgen vorgenommen? (abgerufen 1.12.2026),,vor Verwendung auf der Quelle prüfen (K2)
+kostenquote_online,Kosten der Rechtewahrnehmung Online,11.89,%,GEMA Transparenzbericht 2025,42,"Spartenwert, nicht titelgenau; indirekte Kosten nach Ertragsanteil verteilt"
+kostensatz_gesamt,Kostensatz gesamt,14.1,%,GEMA Geschäftsbericht 2025 - Zahlen auf einen Blick,,"Gesamtwert aller Sparten; nicht mit 11,89 % gleichsetzen"

@@ -1,0 +1,34 @@
+# Geheimnisse
+.env
+.env.*
+!.env.example
+
+# Persönliche Unterlagen (z. B. Arbeitsanleitungen als PDF)
+*.pdf
+
+# lokale Werkzeug-Einstellungen
+.claude/settings.local.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Daten, die nicht ins Repository gehören (Größe, Lizenz, Datenschutz)
+data/raw/*
+data/interim/*
+data/cache/*
+data/ki/*
+data/sample/*.csv
+data/export/*.csv
+!data/**/.gitkeep
+
+# Editor und System
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# persönliche Anzeige-Einstellung der Oberfläche
+einstellungen.json
