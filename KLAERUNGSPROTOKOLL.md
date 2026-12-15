@@ -4,7 +4,7 @@ Fragen, die ich einem Fachbereich für Auslandserträge stellen würde. Bis zur 
 Die Annahmen und die Priorisierungsregeln (Cat_ID, Schwere, Priorität) verantworte ich; der Fachbereich kann sie ändern.
 Die Rollen sind Funktionsbeschreibungen, keine Abteilungsnamen der GEMA. Gespräche mit Urhebern oder Testpersonen kennzeichne ich als solche, nie als Gespräche mit GEMA-Stakeholdern.
 
-| Nr. | Frage (an wen) | Hängt davon ab | Annahme bis zur Klärung | Umgang im Werkzeug | Status | Antwort, Datum, Quelle |
+| Nr. | Frage (an wen) | Hängt davon ab | Annahme bis zur Klärung | Umgang im Tool | Status | Antwort, Datum, Quelle |
 | --- | --- | --- | --- | --- | --- | --- |
 | K1 | Wie prüft der Fachbereich, ob Partnergesellschaften GEMA-Werke erkennen? (Auslandserträge) | Bedeutung des Lückenstatus | Öffentliche Lücke = Anlass zum Prüfen, kein Beleg für fehlende Zahlung | Beschriftung „öffentlich nicht nachweisbar“ | offen | |
 | K2 | Welche Kommission gilt für Zahlungen, die ab 2026 für Nutzungen aus 2025 eingehen, und gibt es weitere Abzüge? Öffentlich bekannt: bis zu 5 % laut Transparenzbericht 2025 (S. 53); laut GEMA-Hilfeseite bis Ende 2025 Sparte A 5 %, A VR 2 %, seit 1.1.2026 je Land 0 %, 2 % oder 6 %. (Auslandserträge, Rechnungswesen) | Szenario-Formel | nur die Kommission; Standard 5 % (Stand 2025), für 2026 Satz des Landes eintragen | Feld „Kommission der GEMA“, änderbar; Sätze in data/reference/parameter.csv | offen | |
