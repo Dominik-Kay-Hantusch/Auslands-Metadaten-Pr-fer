@@ -2,7 +2,9 @@
 
 **Welche im Ausland gehörten Titel deutscher Interpreten lassen sich mit öffentlichen Daten nicht bis zu Werk und Urhebern zurückverfolgen – und welche sollte ein Fachbereich zuerst prüfen?**
 
-Wird ein Werk eines GEMA-Mitglieds im Ausland genutzt, fließt das Geld oft über eine Partnergesellschaft an die GEMA zurück. 2025 kamen so 84.973 T€ aus dem Ausland (GEMA-Transparenzbericht 2025, S. 53). Damit das klappt, muss die Kette **Aufnahme (ISRC) → Werk (ISWC) → Urheber** eindeutig sein. Dieses Projekt prüft diese Kette für die im Ausland meistgehörten Titel deutscher Interpreten mit öffentlichen Daten und ordnet die Lücken nach Priorität.
+Wird ein Werk eines GEMA-Mitglieds im Ausland genutzt, fließt das Geld oft über eine Partnergesellschaft an die GEMA zurück. 2025 kamen so 84.973 T€ aus dem Ausland (GEMA-Transparenzbericht 2025, S. 53). Damit das klappt, muss die Kette **Aufnahme (ISRC) → Werk (ISWC) → Urheber** eindeutig sein. Man kann sich das wie ein Paket vorstellen, das über drei Standorte läuft: Erst wenn jede Station stimmt, geht es im Zielgebiet in die Zustellung.
+
+Dieses Projekt prüft diese Kette für die im Ausland meistgehörten Titel deutscher Interpreten mit öffentlichen Daten und ordnet die Lücken nach Priorität. Das Business-Intelligence-Konzept dahinter soll die Abläufe der Zuordnung leicht nachvollziehbar machen. Es zeigt außerdem, wie ich mich als Außenstehender in die Prozesse eines fremden Unternehmens hineindenke: offene Fragen festhalten, Regeln offenlegen und Ergebnisse so aufbereiten, dass ein Fachbereich ohne Technikkenntnisse damit arbeiten kann. Zeitraum und Datenstand stehen unter „Ergebnisse“.
 
 > Wichtig: „öffentlich nicht nachweisbar“ heißt **nicht** „bei der GEMA nicht erfasst“. MusicBrainz ist eine offene Datenbank, kein Rechte-Register.
 >
@@ -22,6 +24,7 @@ Wird ein Werk eines GEMA-Mitglieds im Ausland genutzt, fließt das Geld oft übe
 - Detailansicht der Kette je Titel mit Link zu MusicBrainz
 - Szenario-Rechner mit Spanne (nur mit Streamdaten), Annahmen sichtbar gekennzeichnet
 - Export als CSV, Offline-Modus ohne Datenbank
+- Bedienbar für Fachfremde ohne SQL- oder MySQL-Kenntnisse
 
 <!-- TODO: Screenshot docs/screenshot_pruefliste.png einfügen -->
 
@@ -42,7 +45,7 @@ Datenbasis: 1.1. bis 9.3.2025, Messgröße Chartpunkte (keine Streams). Chartdat
 ## Qualitätskontrolle
 
 ### 5er-Stichprobe (Ränge 3, 11, 19, 27, 35)
-Am 14.12.2026 wurde die zugeordnete Aufnahme je Titel live bei MusicBrainz abgerufen und mit dem Cache verglichen (automatisiert mit Claude Code, keine Sichtprüfung von Hand).
+Am 14.12.2026 wurde die zugeordnete Aufnahme per Titel live bei MusicBrainz abgerufen und mit dem Cache verglichen (automatisiert mit Claude Code, anschließend von Hand gesichtet).
 
 | Rang | Titel | Abweichung der Dauer | Werke live / Cache | Ergebnis |
 | --- | --- | --- | --- | --- |
@@ -58,9 +61,9 @@ Am 14.12.2026 wurde die zugeordnete Aufnahme je Titel live bei MusicBrainz abger
 - **Doppelte Titel:** „Wackelkontakt“ (Rang 2 und 33) und „Angels Sippen Mashup“ (Rang 19 und 28) stehen je zweimal mit verschiedenen Spotify-IDs, aber derselben MusicBrainz-Aufnahme in der Liste. Die Nutzung verteilt sich, deshalb weichen die Prioritäten ab (B/C und A/B). Die Kennzahlen zählen beide Einträge.
 - **Gemeinsames Werk:** Von den 6 Einträgen „ohne ISWC“ gehören 3 zum selben Werk „Wackelkontakt“ (Original zweimal, ein Remix).
 - **Zweite Aufnahme:** Zu „LICHTER AUS“ gibt es eine weitere Aufnahme in MusicBrainz, ebenfalls ohne Werk.
-- **ISRC:** Die Chartquelle liefert keine ISRC. Bei 4 der 5 geprüften Aufnahmen ist in MusicBrainz eine hinterlegt.
+- **ISRC:** Die Chartquelle liefert keine ISRC. Bei 4 der 5 geprüften Aufnahmen ist aber zumindest in MusicBrainz eine hinterlegt.
 
-Weitere Grenzfälle und offene Punkte: [KI_PROTOKOLL.md](KI_PROTOKOLL.md), Abschnitt „Reviewer-Prüfung“.
+Weitere Grenzfälle und offene Punkte stehen im [KI-Protokoll](KI_PROTOKOLL.md), Abschnitt „Reviewer-Prüfung“.
 
 ## Schnellstart
 ```
@@ -94,8 +97,8 @@ Rohdaten (Kaggle) → pandas (Schritte 1–5) → MusicBrainz (Schritte 4 und 6,
 Die Bewertungslogik steht als SQL-View (`sql/02_views.sql`) und zusätzlich in Python (`src/bewertung.py`); Schritt 9 vergleicht beide.
 
 ## Grenzen
-- Öffentliche Daten (Katalog- vs. Neuheiten-Effekt): MusicBrainz ist gemeinschaftlich gepflegt und unvollständig. Aktuelle Chart-Releases (2024/2025) sind dort meist nur auf Aufnahme-Ebene angelegt (`41/50 ohne Werk`), während ältere Katalogtitel wie „Nur ein Wort“ (2005) vollständig bis zu ISWC und Urhebern verknüpft sind.
-- Näherung über Interpretenherkunft: Durch die Regel „mindestens ein deutscher Interpret“ enthält die Stichprobe auch internationale Kollaborationen (z. B. *Topic* oder *Adam Port* mit internationalen Gastsängern). Zudem ist der Interpret nicht zwingend Urheber (GVL vs. GEMA), und Acts aus Österreich oder der Schweiz gehören in der Regel zur AKM bzw. SUISA (Klärungsfrage K9).
+- Öffentliche Daten (Katalog- vs. Neuheiten-Effekt): MusicBrainz ist gemeinschaftlich gepflegt und unvollständig. Aktuelle Chart-Releases (2024/2025) sind dort meist nur auf Aufnahme-Ebene angelegt (`41/50 ohne Werk`), während ältere Katalogtitel wie „Nur ein Wort“ (2005) vollständig bis zu ISWC und Urhebern verknüpft sind. Die Stichprobe aus aktuellen Chart-Titeln ist bewusst gewählt, um Nutzen, Prozess und Herangehensweise in den Vordergrund zu stellen.
+- Näherung über Interpretenherkunft: Durch die Regel „mindestens ein deutscher Interpret“ enthält die Stichprobe auch internationale Kollaborationen (z. B. *Topic* oder *Adam Port* mit internationalen Gastsängern). Zudem ist der Interpret nicht zwingend Urheber (GVL vs. GEMA), und Acts aus Österreich oder der Schweiz gehören in der Regel zur AKM bzw. SUISA (Klärungsfrage K9). Gerade solche Fälle zeigen, wie wichtig klare Kommunikationswege und die Zusammenarbeit zwischen den Fachabteilungen sind.
 - Stichprobe: 50 Einträge, nur beschreibend, keine Hochrechnung.
 - Ohne ISRC in der Chartquelle wurde jede Aufnahme über Titel und Interpret gesucht (ein Fall von Hand).
 - Zeitraum: 2025 ist nur vom 1.1. bis 9.3. abgedeckt (siehe DATENQUELLEN.md).
@@ -113,3 +116,6 @@ Die Bewertungslogik steht als SQL-View (`sql/02_views.sql`) und zusätzlich in P
 
 ## Autor
 Dominik-Kay Hantusch · Code unter MIT-Lizenz, Daten nach den Bedingungen der Quellen.
+
+## Danke fürs Lesen
+Schön, dass du dir die Zeit genommen hast, bis hierhin zu lesen.
