@@ -103,6 +103,7 @@ Die Bewertungslogik steht als SQL-View (`sql/02_views.sql`) und zusätzlich in P
 - Ohne ISRC in der Chartquelle wurde jede Aufnahme über Titel und Interpret gesucht (ein Fall von Hand).
 - Zeitraum: 2025 ist nur vom 1.1. bis 9.3. abgedeckt (siehe DATENQUELLEN.md).
 - Szenario-Rechner: Annahmen des Fachbereichs, keine Ausschüttung. Die Kommission ist mit 5 % vorbelegt (Stand Berichtsjahr 2025); seit 1.1.2026 gilt laut GEMA je Land 0 %, 2 % oder 6 % (siehe data/reference/parameter.csv; eigene Prüfung dieser Sätze noch offen, K2).
+- Ausbaumöglichkeit: Ein zweiter Kaggle-Datensatz mit Streams ist noch nicht eingebunden; mit ihm könnte der Szenario-Rechner künftig Euro-Szenarien rechnen.
 
 ## Dokumentation
 - [ANFORDERUNGEN.md](ANFORDERUNGEN.md) – User Stories mit Akzeptanzkriterien
